@@ -1,17 +1,16 @@
 import { Link } from 'react-router'
 import Button from '../components/Button'
+import AutoScroller from '../components/AutoScroller'
+import PartnerCard from '../components/PartnerCard'
 import TeamCard from '../components/TeamCard'
 import ProjectCard from '../components/ProjectCard'
 import { ServiceIcon } from '../components/Icons'
-import { aboutText, images, partners, services, site, values, valuesStatement } from '../data/site'
+import { aboutText, images, partners, results, services, site, values, valuesStatement } from '../data/site'
 import { team } from '../data/team'
 import { projects } from '../data/projects'
 import { media } from '../lib/media'
 
 export default function Home() {
-  const featuredTeam = team.filter((m) => m.featured)
-  const featuredProjects = projects.filter((p) => p.featured)
-
   return (
     <>
       {/* HERO */}
@@ -25,7 +24,7 @@ export default function Home() {
           <div className="hero__text">
             <h1>{site.name}</h1>
             <p className="hero__tagline">{site.tagline}</p>
-            <Button to="/contact">Rejoignez-nous</Button>
+            <Button to="/projets">Découvrir nos projets</Button>
           </div>
           <div className="hero__img hero__img--b leaf leaf--tr">
             <img src={media(images.heroRight, 1000)} alt="Jeunes réunis lors d'une session de sensibilisation" />
@@ -61,7 +60,6 @@ export default function Home() {
               <p className="eyebrow">Nos services</p>
               <h2>C'est ainsi que nous créons la transformation.</h2>
             </div>
-            <Button to="/contact">Rejoignez-nous</Button>
           </div>
           <div className="services__grid">
             {services.map((s) => (
@@ -90,7 +88,7 @@ export default function Home() {
               <li key={v} className={`leaf ${i % 2 ? 'leaf--tl' : 'leaf--br'}`}>{v}</li>
             ))}
           </ul>
-          <Button to="/contact" variant="light">Rejoignez-nous</Button>
+          <Button to={site.joinUrl} variant="light">Rejoignez-nous</Button>
         </div>
       </section>
 
@@ -101,22 +99,35 @@ export default function Home() {
             <h2>Rencontrez l'équipe</h2>
             <Link to="/equipe" className="link-arrow">Voir toute l'équipe →</Link>
           </div>
-          <div className="team__grid">
-            {featuredTeam.map((m) => <TeamCard key={m.name} member={m} />)}
+          <AutoScroller label="Membres de l'équipe" autoPlay>
+            {team.map((m) => <TeamCard key={m.name} member={m} />)}
+          </AutoScroller>
+
+          <div className="results">
+            <h2>Nos résultats majeurs</h2>
+            <ul className="results__grid">
+              {results.map((r) => (
+                <li key={r.label}>
+                  <strong>{r.value}</strong>
+                  <span>{r.label}</span>
+                  <small>{r.project}</small>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* PROJETS */}
-      <section className="section">
+      <section className="section home-projects">
         <div className="container">
           <div className="section-head">
             <h2>Projets</h2>
             <Link to="/projets" className="link-arrow">Tous nos projets →</Link>
           </div>
-          <div className="projects__grid projects__grid--home">
-            {featuredProjects.map((p, i) => <ProjectCard key={p.slug} project={p} compact index={i} />)}
-          </div>
+          <AutoScroller label="Projets" rows={2}>
+            {projects.map((p, i) => <ProjectCard key={p.slug} project={p} compact index={i} />)}
+          </AutoScroller>
         </div>
       </section>
 
@@ -124,11 +135,9 @@ export default function Home() {
       <section className="section partners">
         <div className="container">
           <h2>Partenaires</h2>
-          <ul className="partners__list">
-            {partners.map((p) => (
-              <li key={p.name}><img src={media(p.logo, 300)} alt={p.name} loading="lazy" /></li>
-            ))}
-          </ul>
+          <AutoScroller label="Partenaires" autoPlay>
+            {partners.map((p) => <PartnerCard key={p.name} partner={p} />)}
+          </AutoScroller>
           <div className="partners__cta">
             <Button to="/contact">Contact</Button>
           </div>

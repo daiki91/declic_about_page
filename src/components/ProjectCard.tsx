@@ -22,6 +22,9 @@ export default function ProjectCard({ project, compact = false, index = 0 }: Pro
       </div>
       <div className="project-card__body">
         <h3>{project.title}</h3>
+        {project.period && (
+          <p className="project-card__meta">{project.period}{project.partner && ` · ${project.partner}`}</p>
+        )}
         {!compact && (
           project.description ? (
             <>

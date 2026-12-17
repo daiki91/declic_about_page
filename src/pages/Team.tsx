@@ -1,6 +1,7 @@
 import PageHero from '../components/PageHero'
 import TeamCard from '../components/TeamCard'
 import Button from '../components/Button'
+import { site } from '../data/site'
 import { team } from '../data/team'
 
 export default function Team() {
@@ -16,7 +17,7 @@ export default function Team() {
             {team.map((m) => <TeamCard key={m.name} member={m} />)}
           </div>
           <div className="center-cta">
-            <Button to="/contact">Rejoindre l'aventure</Button>
+            <Button to={site.joinUrl}>Rejoindre l'aventure</Button>
           </div>
         </div>
       </section>

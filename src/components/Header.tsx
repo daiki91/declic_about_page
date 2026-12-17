@@ -4,6 +4,7 @@ import Logo from './Logo'
 import Button from './Button'
 import { ChevronDown, Close, Menu } from './Icons'
 import { events } from '../data/events'
+import { site } from '../data/site'
 
 type NavItem = { label: string; to: string; children?: { label: string; to: string }[] }
 
@@ -63,7 +64,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Button to="/contact" className="nav__cta">Rejoignez-nous</Button>
+          <Button to={site.joinUrl} className="nav__cta">Rejoignez-nous</Button>
         </nav>
         <button
           className="header__burger"

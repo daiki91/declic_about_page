@@ -16,9 +16,9 @@ Tout le contenu est dans `src/data/` — pas besoin de toucher aux composants :
 
 | Fichier | Contenu |
 |---|---|
-| `src/data/site.ts` | Coordonnées, slogan, textes « Qui est DECLIC », services, valeurs, partenaires, chiffres clés, réseaux sociaux |
-| `src/data/team.ts` | Membres de l'équipe (`featured: true` = affiché sur l'accueil) |
-| `src/data/projects.ts` | Projets (`featured: true` = affiché sur l'accueil) |
+| `src/data/site.ts` | Coordonnées, slogan, textes « Qui est DECLIC », services, valeurs, partenaires et logos, résultats majeurs, chiffres clés, réseaux sociaux, lien NOKEN des boutons « Rejoignez-nous » (`joinUrl`) |
+| `src/data/team.ts` | Membres de l'équipe (tous défilent sur l'accueil) |
+| `src/data/projects.ts` | Projets, du plus récent au plus ancien (tous affichés sur l'accueil) |
 | `src/data/events.ts` | Événements. Le statut À venir / En cours / Passés est calculé automatiquement à partir de la date |
 
 Styles : `src/styles/global.css` (couleurs de la charte en haut du fichier).
@@ -31,7 +31,7 @@ Styles : `src/styles/global.css` (couleurs de la charte en haut du fichier).
 | `/equipe` | Équipe |
 | `/projets` | Projets |
 | `/evenements` et `/evenements/:slug` | Événements |
-| `/contact` | Contact / Rejoignez-nous |
+| `/contact` | Contact |
 
 Les anciennes URL Wix (`/team`, `/donate`, `/copy-of-our-projects-item`) redirigent vers les bonnes pages.
 

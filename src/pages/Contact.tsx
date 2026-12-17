@@ -77,7 +77,11 @@ export default function Contact() {
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              <button className="btn btn--outline" onClick={() => pick(c.subject)}>Nous écrire</button>
+              {c.href ? (
+                <a className="btn btn--outline" href={c.href} target="_blank" rel="noreferrer">Voir sur NOKEN</a>
+              ) : (
+                <button className="btn btn--outline" onClick={() => pick(c.subject)}>Nous écrire</button>
+              )}
             </article>
           ))}
         </div>

@@ -9,20 +9,19 @@ export const site = {
   address: 'Immeuble Inna R-20 Colobane, Ziguinchor',
   country: 'Sénégal',
   founded: 'août 2016',
+  /** Plateforme NOKEN : destination de tous les boutons « Rejoignez-nous » */
+  joinUrl: 'https://www.noken.app/',
 }
 
-/**
- * Réseaux sociaux : sur le site Wix, ces icônes pointaient encore vers les
- * comptes de démo de Wix. Renseigne les vraies URL ici — une entrée vide
- * n'est pas affichée.
- */
+/** Réseaux sociaux. Une entrée vide n'est pas affichée. */
 export const socials: { name: 'Facebook' | 'Instagram' | 'LinkedIn' | 'YouTube' | 'TikTok' | 'X'; href: string }[] = [
-  { name: 'Facebook', href: '' },
-  { name: 'Instagram', href: '' },
-  { name: 'LinkedIn', href: '' },
-  { name: 'YouTube', href: '' },
+  { name: 'Facebook', href: 'https://www.facebook.com/DeclicSud/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/declicsud' },
+  { name: 'LinkedIn', href: 'https://sn.linkedin.com/in/declic-sud-06a1a9159' },
+  { name: 'YouTube', href: 'https://www.youtube.com/channel/UCjIIcYDI0wQdD9cXgH72Qxg' },
+  // TODO : adresse du compte TikTok à renseigner
   { name: 'TikTok', href: '' },
-  { name: 'X', href: '' },
+  { name: 'X', href: 'https://x.com/declicsud' },
 ]
 
 export const images = {
@@ -87,11 +86,48 @@ export const valuesStatement =
 
 export const values = ['Comprendre', 'Inspirer', 'Stimuler', 'Motiver', 'Connecter']
 
-export const partners = [
+export type Partner = {
+  name: string
+  /** Identifiant média Wix, URL, ou chemin /public (ex. « /media/partenaires/cospe.png »). Vide = le nom s'affiche à la place. */
+  logo?: string
+}
+
+export const partners: Partner[] = [
   { name: 'UNICEF', logo: '787952_bba20f88c7c74759b1637359ebad770f~mv2.png' },
   { name: 'USAID', logo: '1f62b0_78db520d808042f190d044601450ded0~mv2.png' },
   { name: 'PNUD', logo: '787952_8318bb305aad4870997719268959040a~mv2.png' },
   { name: 'Ambassade des États-Unis à Dakar', logo: '787952_8f737c9729604452b73c62d8b758d131~mv2.png' },
+  { name: 'GIZ', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Deutsche_Gesellschaft_f%C3%BCr_Internationale_Zusammenarbeit_Logo.svg' },
+  { name: 'Agence Française de Développement', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/AFD_logo.svg' },
+  { name: 'Consortium Jeunesse Sénégal (CJS)', logo: 'https://www.consortiumjeunessesenegal.org/wp-content/uploads/2025/03/Asset-3.svg' },
+  { name: 'Chemonics International' },
+  { name: "Département d'État américain", logo: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Seal_of_the_United_States_Department_of_State.svg' },
+  { name: 'Winrock International' },
+  { name: 'Initiative Développement (ID)', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Logo_Initiative_D%C3%A9veloppement.jpg' },
+  { name: 'Agropole Sud' },
+  { name: 'Ambassade de France' },
+  { name: 'Centre pour le dialogue humanitaire (HD)', logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/HD_Centre_logo.jpg' },
+  { name: 'Agence Régionale de Développement (ARD)' },
+  { name: 'CISV', logo: 'https://www.focsiv.it/wp-content/uploads/2015/03/CISV-logo1-Custom.jpg' },
+  { name: 'United Purpose' },
+  { name: 'Staley School of Leadership, Kansas State University', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/59/Kansas_State_University_wordmark.svg' },
+  { name: 'COSPE' },
+  { name: 'Inter Alia' },
+  { name: 'Traidcraft' },
+  { name: 'Projet Pôle de Développement de la Casamance (PPDC)' },
+  { name: 'Fonds des Cultures Urbaines (FDCU)' },
+]
+
+/** Résultats affichés sur l'accueil. Source : « Liste des projets et programmes DECLIC ». */
+export const results = [
+  { value: '100 000+', label: 'personnes mobilisées', project: 'Laabanta Corona, 2020' },
+  { value: '6 500+', label: 'visites à domicile', project: 'Laabanta Corona, 2020' },
+  { value: '2 200', label: 'membres de la FEPAB, répartis dans 44 GIE accompagnés', project: 'Renforcement de la FEPAB, 2020–2021' },
+  { value: '1 000+', label: 'adolescents et jeunes consultés', project: 'COPIL, 2020–2021' },
+  { value: '312', label: 'volontaires de proximité formés', project: 'Laabanta Corona, 2020' },
+  { value: '150+', label: 'leaders accompagnés dans 5 pays', project: 'Connected Challenges, 2018' },
+  { value: '112', label: 'acteurs des cultures urbaines renforcés', project: "Caz'Art Urban Fest, 2017" },
+  { value: '90', label: 'jeunes de Ziguinchor formés', project: '« Waa ? », 2017' },
 ]
 
 export const stats = [
@@ -101,7 +137,7 @@ export const stats = [
   { value: '2 500+', label: 'Participants' },
 ]
 
-export const engagementCards = [
+export const engagementCards: { title: string; text: string; image: string; subject: string; href?: string }[] = [
   {
     title: 'Devenir partenaire',
     text: 'Associez votre organisation à nos programmes en Casamance.',
@@ -119,5 +155,6 @@ export const engagementCards = [
     text: 'Bénévole, participant·e ou futur·e collaborateur·rice.',
     image: '787952_1f63269a4cfe4a36b8c89b09f13120da~mv2.jpg',
     subject: 'Devenir bénévole',
+    href: site.joinUrl,
   },
 ]

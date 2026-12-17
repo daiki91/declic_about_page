@@ -18,7 +18,8 @@ export default function Button({ to, children, variant = 'primary', className = 
     </>
   )
   if (/^(https?:|mailto:|tel:)/.test(to)) {
-    return <a className={cls} href={to}>{inner}</a>
+    const newTab = to.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {}
+    return <a className={cls} href={to} {...newTab}>{inner}</a>
   }
   return <Link className={cls} to={to}>{inner}</Link>
 }
